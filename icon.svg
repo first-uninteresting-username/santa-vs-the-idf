@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Placeholder project icon. Replace with final key art before release. -->
+  <rect width="128" height="128" rx="18" fill="#15202b"/>
+  <path d="M64 18l13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4z" fill="#c8102e"/>
+  <path d="M64 38l8 17 19 3-14 13 3 19-16-9-16 9 3-19-14-13 19-3z" fill="#f4f6f8"/>
+</svg>

@@ -1,0 +1,13 @@
+.git
+.godot
+docs
+scripts
+tests
+locale
+sim
+presentation
+ui
+data
+services
+AGENTS.md
+README.md

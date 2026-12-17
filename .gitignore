@@ -1,0 +1,17 @@
+# Godot 4+ editor/import caches
+.godot/
+*.translation
+
+# Local build outputs
+build/
+export/
+*.pck
+
+# Container and editor user data
+*.log
+.DS_Store
+
+# Local environment
+.env
+.env.*
+.playwright-mcp/
