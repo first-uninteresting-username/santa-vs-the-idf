@@ -1,3 +1,37 @@
 keys,en
 UI_TITLE,Santa vs the IDF
-UI_BOOT_PLACEHOLDER,M0 baseline placeholder menu
+UI_SUBTITLE,Satirical retro FPS — pre-production
+UI_PLAY,Play Movement Course
+UI_CONTROLS_HINT,WASD move · Mouse look · Space jump · Shift dash · F / Right mouse parry
+UI_MENU_FOOTER,M1 movement prototype — greybox arena and placeholder art; not final content
+UI_COURSE_TITLE,M1 Movement Prototype
+UI_HUD_HINT,Move: WASD / left stick / touch · Jump: Space / A · Dash: Shift / B · Parry: F / RMB / X · R restart · Esc release mouse
+UI_HUD_DASH,Dash
+UI_HUD_PARRY,Parry
+UI_HUD_READY,READY
+UI_HUD_ACTIVE,ACTIVE
+UI_HUD_COOLDOWN,COOLDOWN
+UI_HUD_MOUSE_CAPTURE,Click to capture mouse
+UI_HUD_HIT,Blocked — press parry just before the orb reaches you
+UI_DEVICE,Input
+UI_DEVICE_KBM,Keyboard + mouse
+UI_DEVICE_GAMEPAD,Gamepad
+UI_DEVICE_TOUCH,Touch
+UI_COURSE_COMPLETE,COURSE COMPLETE
+UI_COURSE_COMPLETE_HINT,Press R to restart
+UI_COURSE_GATE_OPEN,Gate open — reach the exit
+UI_COURSE_LOAD_ERROR,Course data error
+UI_TOUCH_MOVE,MOVE
+UI_TOUCH_LOOK,LOOK
+UI_TOUCH_JUMP,JUMP
+UI_TOUCH_DASH,DASH
+UI_TOUCH_PARRY,PARRY
+UI_TOUCH_RESTART,RESTART
+UI_TOUCH_MENU,MENU
+UI_COURSE_LABEL_JUMP,JUMP
+UI_COURSE_LABEL_STEP,JUMP UP
+UI_COURSE_LABEL_DASH,DASH THE GAP
+UI_COURSE_LABEL_PARRY,PARRY THE ORB
+UI_COURSE_LABEL_EXIT,EXIT
+UI_DEBUG_TITLE,DEBUG
+UI_DEBUG_HINT,F1 overlay · F2 noclip · F3 restart · F4 hitboxes · F5 god · F7 skip

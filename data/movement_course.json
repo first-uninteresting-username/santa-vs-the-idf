@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "M1_MOVEMENT_COURSE",
+  "title_key": "UI_COURSE_TITLE",
+  "spawn": {
+    "position": [0.0, 0.05, 2.0],
+    "yaw": 0.0
+  },
+  "boxes": [
+    {"id": "start_platform", "center": [0.0, -0.5, 1.5], "size": [14.0, 1.0, 11.0], "color": "#5b6b7c"},
+    {"id": "jump_platform", "center": [0.0, -0.5, -10.5], "size": [8.0, 1.0, 6.0], "color": "#4f7a66"},
+    {"id": "step_platform", "center": [0.0, 0.4, -16.5], "size": [8.0, 1.2, 6.0], "color": "#8a7a4f"},
+    {"id": "dash_platform", "center": [0.0, -0.5, -34.75], "size": [12.0, 1.0, 16.5], "color": "#6a5a8a"},
+    {"id": "exit_gate", "center": [0.0, 1.5, -43.2], "size": [14.0, 3.0, 0.4], "color": "#b23a2e"},
+    {"id": "exit_platform", "center": [0.0, -0.5, -45.5], "size": [12.0, 1.0, 5.0], "color": "#3b7a57"}
+  ],
+  "gate_box_id": "exit_gate",
+  "orb_arena": {
+    "min": [-6.5, -2.0, -43.5],
+    "max": [6.5, 6.0, -25.0]
+  },
+  "orb": {
+    "emitter": [0.0, 2.2, -41.5],
+    "target_radius": 1.5,
+    "fire_delay": 0.8,
+    "fire_interval": 2.2,
+    "speed": 8.0,
+    "reflect_speed": 24.0,
+    "radius": 0.3,
+    "player_reach": 1.5,
+    "max_flight": 6.0
+  },
+  "exit": {
+    "min": [-5.0, 0.0, -47.5],
+    "max": [5.0, 3.0, -44.0]
+  },
+  "labels": [
+    {"text_key": "UI_COURSE_LABEL_JUMP", "position": [0.0, 1.6, -5.5]},
+    {"text_key": "UI_COURSE_LABEL_STEP", "position": [0.0, 2.4, -13.0]},
+    {"text_key": "UI_COURSE_LABEL_DASH", "position": [0.0, 2.4, -21.0]},
+    {"text_key": "UI_COURSE_LABEL_PARRY", "position": [0.0, 3.4, -34.0]},
+    {"text_key": "UI_COURSE_LABEL_EXIT", "position": [0.0, 2.0, -45.5]}
+  ]
+}

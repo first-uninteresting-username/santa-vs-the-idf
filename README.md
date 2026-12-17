@@ -2,7 +2,7 @@
 
 Satirical, fast-paced retro first-person shooter built with **Godot 4.7.2 stable** and typed GDScript. The authoritative requirements live in [`docs/GAME_SPEC.md`](docs/GAME_SPEC.md); contributor rules live in [`AGENTS.md`](AGENTS.md).
 
-Current stage: **M0 pre-production baseline**. The project contains a placeholder boot menu only; gameplay systems start in M1. The placeholder icon and menu are not final art.
+Current stage: **M1 movement prototype in progress** (M0 baseline complete). The main menu launches a greybox movement course with fixed-tick walk, jump, air control, dash, Yule Parry, keyboard/mouse + gamepad + touch input, and a debug overlay. There is no combat, final art, or audio yet.
 
 ## Requirements
 
@@ -51,7 +51,27 @@ Environment overrides:
 | `IMAGE` | `build_container.sh`, `run_container.sh` | `localhost/santa-vs-the-idf:dev` |
 | `PORT` | `run_container.sh` | `8080` |
 
-`scripts/check.sh` runs Godot's importer and `tests/smoke_test.gd` through `godot --headless --path . --script res://tests/smoke_test.gd`. It validates the layer directories, main scene, required audio buses (`Music`, `SFX`, `UI`, `Voice`), English translation loading, and the 60 Hz simulation tick.
+`scripts/check.sh` runs Godot's importer and three headless scripts:
+
+- `tests/smoke_test.gd` validates the layer directories, main scene, required audio buses (`Music`, `SFX`, `UI`, `Voice`), English translation loading, and the 60 Hz simulation tick.
+- `tests/m1_movement_test.gd` covers tuning values, ground/air acceleration, jump/coyote/buffer timing, dash charges/recharge/air limit/immunity, parry window/cooldown/refund/heal, camera toggles, the greybox course definition and parry-gate flow, input bindings, touch input state, locale keys, and 30/60/144 fps fixed-tick equivalence.
+- `tests/m1_scene_test.gd` instantiates the course scene headlessly and drives touch stick/jump input and debug keys through the viewport.
+
+## Movement prototype (M1)
+
+The greybox course (`presentation/movement_course.tscn`) runs its simulation at a fixed 60 Hz in `sim/` and interpolates the camera and orb visuals in `presentation/`. All tuning lives in `data/movement_tuning.tres`; the course layout, parry orb, gate, and exit are in `data/movement_course.json` and are validated at load.
+
+| Input | Move / look | Jump | Dash | Parry | Restart |
+| --- | --- | --- | --- | --- | --- |
+| Keyboard + mouse | WASD / mouse | Space | Shift | F or right mouse | R |
+| Gamepad | Left stick / right stick | A | B or RB | X or LB | Y |
+| Touch | Left stick / drag right side | JUMP | DASH | PARRY | RESTART / MENU buttons |
+
+- Touch controls appear on mobile/touch devices and wake on the first touch.
+- `Esc` releases the captured mouse; press it again (or use the mobile back button) to return to the main menu.
+- Debug keys are available only in debug/editor builds (`OS.is_debug_build()`): `F1` overlay, `F2` no-clip, `F3` restart, `F4` hitbox/spawn markers, `F5` god mode, `F7` skip arena.
+- The course is: jump gap → jump up step → dash gap → parry the training orb back into the crystal to open the gate → reach the exit pad.
+- M1 manual verification still required before the milestone gate passes: keyboard/mouse, gamepad, and phone touch playthroughs; 30/60/144 rendered-fps behavior on target hardware; no critical bugs.
 
 `scripts/build_web.sh` uses the `Web` export preset with the 4.7.2 Web export templates. It runs `--import` first so generated translations exist, exports a release build, and checks that `index.html`, `index.js`, `index.wasm`, and `index.pck` were produced.
 
@@ -69,13 +89,13 @@ Layer boundaries follow `docs/GAME_SPEC.md` Section 15.3:
 
 | Path | Layer | Contents |
 | --- | --- | --- |
-| `sim/` | Simulation | Fixed-tick player motor, weapons, projectiles, damage, AI, encounters, style meter |
-| `presentation/` | Presentation | Camera, animation, VFX, audio playback, interpolation |
-| `ui/` | UI | HUD, menus, results, settings, input prompts |
-| `data/` | Data | Weapon, enemy, boss, level, style, difficulty, and music definitions |
+| `sim/` | Simulation | Fixed-tick player motor, parry/course simulation, collision, and future weapons, AI, style meter |
+| `presentation/` | Presentation | Camera rig, course scene, interpolation, and future VFX/audio playback |
+| `ui/` | UI | HUD, menus, debug overlay, touch controls, and future results/settings |
+| `data/` | Data | Movement tuning resource, greybox course definition, and future weapon/enemy/level/music definitions |
 | `services/` | Services | Save/load, settings, audio routing, localization, asset registry |
 | `locale/` | Localization | CSV string tables (English at launch, `D-006`) |
-| `tests/` | Tests | Headless smoke test baseline; expanded with M1+ systems |
+| `tests/` | Tests | M0 smoke test, M1 movement tests, and M1 scene integration test |
 | `scripts/` | Tooling | Check, export, and container scripts |
 | `deploy/` | Delivery | nginx configuration for the web container |
 | `docs/` | Documentation | Game spec and asset license records |

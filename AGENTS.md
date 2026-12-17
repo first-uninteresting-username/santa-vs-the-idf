@@ -10,10 +10,11 @@ The authoritative game requirements live in [`docs/GAME_SPEC.md`](docs/GAME_SPEC
 
 ## 2. Current state
 
-- Project stage: pre-production.
+- Project stage: pre-production; M0 baseline complete, M1 movement prototype in progress.
 - Engine and language: **Godot 4.7.2 stable** with typed GDScript (`D-001` resolved). Do not change the pinned engine version without a new decision.
 - Platform: web build delivered in a container image built from a `Containerfile`, targeting phone browsers and ~15-year-old PCs (`D-002`, `D-009`).
-- Project baseline is scaffolded (M0): Godot 4.7.2 project in Compatibility renderer mode, typed GDScript placeholder main menu, externalized English strings, required audio buses, layer directories from `docs/GAME_SPEC.md` Section 15.3, single-threaded Web export preset, and an nginx `Containerfile` serving the web build. Gameplay systems start in M1.
+- Project baseline (M0): Godot 4.7.2 project in Compatibility renderer mode, externalized English strings, required audio buses, layer directories from `docs/GAME_SPEC.md` Section 15.3, single-threaded Web export preset, and an nginx `Containerfile` serving the web build.
+- M1 movement prototype: greybox course (`presentation/movement_course.tscn`) with fixed-60 Hz player motor in `sim/`, data-driven tuning (`data/movement_tuning.tres`) and course (`data/movement_course.json`), keyboard/mouse, gamepad and touch input, HUD, and a debug-build-only overlay. Headless tests live in `tests/m1_movement_test.gd` and `tests/m1_scene_test.gd`. M1 gate still needs manual playthroughs on all input devices and 30/60/144 fps verification.
 - Build, check, and container commands are documented in `README.md`; use those scripts rather than inventing new entry points.
 
 ## 3. Design pillars

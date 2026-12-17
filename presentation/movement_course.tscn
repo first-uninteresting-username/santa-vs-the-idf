@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://presentation/movement_course.gd" id="1_course"]
+[ext_resource type="Script" path="res://presentation/camera_rig.gd" id="2_camera"]
+[ext_resource type="Script" path="res://ui/movement_hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://ui/debug_overlay.gd" id="4_debug"]
+[ext_resource type="Script" path="res://ui/touch_controls.gd" id="5_touch"]
+
+[sub_resource type="Environment" id="Environment_m1"]
+background_mode = 1
+background_color = Color(0.051, 0.071, 0.102, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.65, 0.72, 0.82, 1)
+ambient_light_energy = 0.55
+
+[node name="MovementCourse" type="Node3D"]
+script = ExtResource("1_course")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_m1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_energy = 1.1
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 73.7
+script = ExtResource("2_camera")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_hud")
+
+[node name="DebugOverlay" type="Label" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 100.0
+offset_right = 576.0
+offset_bottom = 520.0
+mouse_filter = 2
+script = ExtResource("4_debug")
+
+[node name="TouchControls" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_touch")
