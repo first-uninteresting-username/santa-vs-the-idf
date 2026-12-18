@@ -31,19 +31,29 @@ if [[ ! -f "${ROOT_DIR}/deploy/launch_credits.html" ]]; then
 	echo "error: missing deploy/launch_credits.html" >&2
 	exit 1
 fi
-python3 - "${OUT_DIR}/index.html" "${ROOT_DIR}/deploy/launch_credits.html" <<'PY'
-import sys
-from pathlib import Path
-index_path = Path(sys.argv[1])
-credits_path = Path(sys.argv[2])
-html = index_path.read_text(encoding="utf-8")
-snippet = credits_path.read_text(encoding="utf-8")
-if 'id="svti-launch-credits"' not in html:
-    marker = "</body>"
-    if marker not in html:
-        raise SystemExit("error: exported index.html has no closing body tag")
-    html = html.replace(marker, snippet + "\n" + marker, 1)
-    index_path.write_text(html, encoding="utf-8")
-PY
+INDEX_FILE="${OUT_DIR}/index.html"
+if ! grep -q 'id="svti-launch-credits"' "${INDEX_FILE}"; then
+	CREDITS_SNIPPET="$(<"${ROOT_DIR}/deploy/launch_credits.html")"
+	TMP_INDEX="$(mktemp)"
+	INSERTED=0
+	while IFS= read -r line || [[ -n "${line}" ]]; do
+		if [[ "${INSERTED}" -eq 0 && "${line}" == *"</body>"* ]]; then
+			printf '%s\n' "${CREDITS_SNIPPET}" >> "${TMP_INDEX}"
+			INSERTED=1
+		fi
+		printf '%s\n' "${line}" >> "${TMP_INDEX}"
+	done < "${INDEX_FILE}"
+	if [[ "${INSERTED}" -eq 0 ]]; then
+		rm -f "${TMP_INDEX}"
+		echo "error: exported index.html has no closing body tag" >&2
+		exit 1
+	fi
+	mv "${TMP_INDEX}" "${INDEX_FILE}"
+fi
+
+if ! grep -q 'id="svti-launch-credits"' "${INDEX_FILE}"; then
+	echo "error: failed to inject launch-page credits" >&2
+	exit 1
+fi
 
 echo "Web export written to ${OUT_DIR}"

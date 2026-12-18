@@ -8,7 +8,6 @@ Current stage: **M2–M4 implementation complete as a greybox/procedural build; 
 
 - Godot **4.7.2 stable** (`D-001`) with the Web export templates installed for 4.7.2.
 - Bash.
-- Python 3 (only for launch-page credit injection during web export).
 - Podman (default) or Docker for the web container image.
 
 Check the engine version:
