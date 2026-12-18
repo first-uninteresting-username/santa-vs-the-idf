@@ -15,3 +15,4 @@ cd "${ROOT_DIR}"
 "${GODOT_BIN}" --headless --path "${ROOT_DIR}" --script res://tests/smoke_test.gd
 "${GODOT_BIN}" --headless --path "${ROOT_DIR}" --script res://tests/m1_movement_test.gd
 "${GODOT_BIN}" --headless --path "${ROOT_DIR}" --script res://tests/m1_scene_test.gd
+"${GODOT_BIN}" --headless --path "${ROOT_DIR}" --script res://tests/m1_course_playthrough_test.gd

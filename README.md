@@ -17,6 +17,12 @@ godot --version
 # 4.7.2.stable...
 ```
 
+With Nix, the pinned package can run the project without a global install:
+
+```sh
+nix-shell -p godot_4 --run './scripts/check.sh'
+```
+
 ## Commands
 
 Run from the repository root:
@@ -51,11 +57,12 @@ Environment overrides:
 | `IMAGE` | `build_container.sh`, `run_container.sh` | `localhost/santa-vs-the-idf:dev` |
 | `PORT` | `run_container.sh` | `8080` |
 
-`scripts/check.sh` runs Godot's importer and three headless scripts:
+`scripts/check.sh` runs Godot's importer and four headless scripts:
 
 - `tests/smoke_test.gd` validates the layer directories, main scene, required audio buses (`Music`, `SFX`, `UI`, `Voice`), English translation loading, and the 60 Hz simulation tick.
 - `tests/m1_movement_test.gd` covers tuning values, ground/air acceleration, jump/coyote/buffer timing, dash charges/recharge/air limit/immunity, parry window/cooldown/refund/heal, camera toggles, the greybox course definition and parry-gate flow, input bindings, touch input state, locale keys, and 30/60/144 fps fixed-tick equivalence.
 - `tests/m1_scene_test.gd` instantiates the course scene headlessly and drives touch stick/jump input and debug keys through the viewport.
+- `tests/m1_course_playthrough_test.gd` runs the full greybox course from spawn through jump, step, air-dash gap, orb parry, gate, and exit using only `InputFrame` commands without teleporting the player.
 
 ## Movement prototype (M1)
 
