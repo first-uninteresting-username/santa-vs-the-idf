@@ -89,6 +89,8 @@ func _test_registry_and_data_model() -> void:
 		"artist_credit", "spdx", "license_evidence_quote", "review_date", "allowed_uses",
 		"attribution_text", "audio_master_source", "audio_file", "checksum", "loop_start",
 		"loop_end", "gain_db", "edits", "stems", "preload_group",
+		"source_checksum", "source_format", "source_bitrate_kbps", "source_duration_seconds",
+		"duration_seconds", "audio_format", "loudness_lufs", "true_peak_db",
 	]
 	var seen_titles: Dictionary = {}
 	var seen_videos: Dictionary = {}
@@ -254,7 +256,7 @@ func _test_credits_and_licenses() -> void:
 		_ok(credits.contains(String(track.get("attribution_text", ""))), "credits include attribution text for %s" % track_id)
 	_ok(CreditsService.mit_license_text().begins_with("MIT License\n\nCopyright (c) 2026 Raven Vector / TheRavenVector"), "standard MIT notice uses adopted copyright line")
 	_ok(CreditsService.mit_license_text().contains("Permission is hereby granted, free of charge"), "standard MIT license body is present")
-	_ok(credits.contains("Licensed audio masters must be imported"), "credits truthfully disclose pending audio masters")
+	_ok(credits.contains("Licensed music tracks are bundled under the MIT License"), "credits state licensed music tracks are bundled")
 
 
 func _test_audio_service() -> void:
@@ -267,10 +269,22 @@ func _test_audio_service() -> void:
 	_ok(service.sfx_streams.size() >= 15, "procedural SFX bank builds at runtime")
 	_ok(service.sfx_players.size() == AudioService.SFX_POOL_SIZE and service.sfx_3d_players.size() == AudioService.SFX_3D_POOL_SIZE, "audio SFX pools are bounded")
 	_ok(service.music_tracks.size() == 8, "audio service registers all eight licensed track entries")
-	_ok(service.music_warnings.size() == 8, "missing licensed audio masters are reported as warnings, not crashes")
-	_ok(not service.play_music("main_menu"), "playing a missing music master returns false safely")
-	_ok(service.current_music_id == "main_menu", "failed music play still records requested track id")
-	_ok(service.music_player.playing == false, "music player stays idle without a master")
+	for track_id: String in registry.track_by_id.keys():
+		var track: Dictionary = registry.track_by_id[track_id]
+		var audio_path: String = String(track.get("audio_file", ""))
+		var checksum: String = String(track.get("checksum", ""))
+		_ok(not audio_path.is_empty() and FileAccess.file_exists(audio_path), "licensed audio file exists for %s" % track_id)
+		_ok(checksum.begins_with("sha256:") and FileAccess.get_sha256(audio_path) == checksum.trim_prefix("sha256:"), "licensed audio checksum matches manifest for %s" % track_id)
+		_ok(float(track.get("loop_end", 0.0)) > 60.0 and _approx(float(track.get("loop_start", -1.0)), 0.0), "licensed track has full-track loop metadata for %s" % track_id)
+	_ok(service.music_streams.size() == 8, "all eight licensed music masters load as audio streams")
+	_ok(service.music_warnings.is_empty(), "no licensed music masters are missing")
+	for track_id: String in service.music_streams.keys():
+		var stream: AudioStream = service.music_streams[track_id]
+		_ok(stream is AudioStreamOggVorbis and (stream as AudioStreamOggVorbis).loop, "track %s is a looping Ogg Vorbis stream" % track_id)
+		_ok(stream.get_length() > 60.0, "track %s has a full-length decoded stream" % track_id)
+	_ok(service.play_music("main_menu"), "playing the bundled main menu music master succeeds")
+	var menu_gain: float = float((registry.track_by_id["main_menu"] as Dictionary).get("gain_db", 0.0))
+	_ok(service.current_music_id == "main_menu" and service.music_player.stream == service.music_streams.get("main_menu") and _approx(service.music_player.volume_db, menu_gain), "music player loads the requested bundled track and gain")
 	service.play_sfx("fire_carbine")
 	service.play_ui("ui_click")
 	service.play_positional("hit", Vector3(1.0, 1.0, 0.0))

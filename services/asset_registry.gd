@@ -160,8 +160,13 @@ func _validate_track(track: Dictionary) -> void:
 			errors.append("music track %s missing required metadata field: %s" % [track_id, field])
 	if not track.has("checksum") or not track.has("audio_file"):
 		errors.append("music track %s missing checksum or audio_file metadata" % track_id)
-	elif not String(track.get("audio_file", "")).is_empty() and String(track.get("checksum", "")).is_empty():
-		errors.append("music track %s has an audio file but no checksum" % track_id)
+	else:
+		var audio_file: String = String(track.get("audio_file", ""))
+		if not audio_file.is_empty():
+			if not String(track.get("checksum", "")).begins_with("sha256:"):
+				errors.append("music track %s checksum must be a sha256 digest" % track_id)
+			if not ResourceLoader.exists(audio_file):
+				errors.append("music track %s audio file missing: %s" % [track_id, audio_file])
 	if String(track.get("spdx", "")) != "MIT":
 		errors.append("music track %s must have SPDX MIT" % track_id)
 	if String(track.get("artist_credit", "")) != "Raven Vector / TheRavenVector":
@@ -170,6 +175,13 @@ func _validate_track(track: Dictionary) -> void:
 		errors.append("music track %s missing MIT license evidence quote" % track_id)
 	if not track.has("loop_start") or not track.has("loop_end") or not track.has("gain_db"):
 		errors.append("music track %s missing loop/gain metadata" % track_id)
+	else:
+		var loop_start: float = float(track.get("loop_start", -1.0))
+		var loop_end: float = float(track.get("loop_end", -1.0))
+		if loop_start < 0.0 or loop_end <= loop_start:
+			errors.append("music track %s has invalid loop points" % track_id)
+		if float(track.get("gain_db", 0.0)) < -24.0 or float(track.get("gain_db", 0.0)) > 12.0:
+			errors.append("music track %s has out-of-range gain_db" % track_id)
 	if not track.has("stems") or typeof(track.get("stems", [])) != TYPE_ARRAY:
 		errors.append("music track %s missing stems list" % track_id)
 	if String(track.get("video_id", "")) in EXCLUDED_VIDEO_IDS:

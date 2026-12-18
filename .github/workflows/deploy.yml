@@ -9,6 +9,10 @@ permissions:
   contents: read
   packages: write
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   web:
     runs-on: ubuntu-latest

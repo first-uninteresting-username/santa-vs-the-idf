@@ -108,18 +108,37 @@ SOFTWARE.
 
 Before a track enters a build, record all of the following in the music manifest:
 
-- [ ] Exact original title, video ID, source URL, and artist credit
-- [ ] License statement quote and review date from this file
-- [ ] Audio master source, file format, bitrate, and checksum
-- [ ] Loop start/end points and any cuts or edits
-- [ ] Whether stems or adaptive layers were created
-- [ ] File name in the repository or external asset staging area
-- [ ] Confirmation that the track is used only in its assigned slot or that the spec has been updated
+- [x] Exact original title, video ID, source URL, and artist credit
+- [x] License statement quote and review date from this file
+- [x] Audio master source, file format, bitrate, and checksum
+- [x] Loop start/end points and any cuts or edits
+- [x] Whether stems or adaptive layers were created
+- [x] File name in the repository or external asset staging area
+- [x] Confirmation that the track is used only in its assigned slot or that the spec has been updated
 
 ## 7. Implementation status (2026-12-18)
 
-- `data/music_manifest.json` contains all 8 in-scope tracks with exact original titles, in-game labels, video IDs, source URLs, artist credit, SPDX `MIT`, evidence quotes, review date, allowed uses, attribution text, gain, edits/stems, preload groups, and explicit `audio_file`/`checksum` fields.
-- The manifest validation code checks exact titles against this license record and enforces that the sensitive original title is not used in level IDs, title keys, enemy/weapon definitions, track IDs, filename slugs, in-game labels, or locale strings.
+- `data/music_manifest.json` contains all 8 in-scope tracks with exact original titles, in-game labels, video IDs, source URLs, artist credit, SPDX `MIT`, evidence quotes, review date, allowed uses, attribution text, source format/bitrate/checksum, output audio format/checksum, duration, loudness, gain, loop points, edits/stems, preload groups, and `audio_file` paths.
+- All 8 licensed audio masters are bundled at `assets/music/<filename_slug>.ogg` (Ogg Vorbis q5, 48 kHz stereo; 15.5 MB total) and are loaded by `AudioService` with full-track looping and manifest `gain_db`.
+- The user confirmed the soundtrack files are licensed under MIT on 2026-12-18. The masters were acquired from the exact YouTube video IDs above using the best public `bestaudio` stream (format 251, WebM/Opus, 48 kHz stereo; lossless masters were not offered), then transcoded to Ogg Vorbis q5 with no cuts. Source and output SHA-256 checksums, source/output bitrates, measured EBU R128 loudness, true peak, and playback gain are recorded in the manifest.
+- The manifest validation code checks exact titles against this license record and enforces that the sensitive original title is not used in level IDs, title keys, enemy/weapon definitions, track IDs, filename slugs, in-game labels, or locale strings. `AssetRegistry` also verifies the bundled audio file exists and its checksum is present; the data test verifies every bundled file's SHA-256 matches the manifest and decodes as a full-length looping `AudioStreamOggVorbis`.
 - `CreditsService` (in-game Credits panel) and `deploy/launch_credits.html` (injected into the exported launch page) contain the artist credit, channel link, all 8 exact original titles, per-track attribution, and the standard MIT notice with `Copyright (c) 2026 Raven Vector / TheRavenVector`.
-- **Audio masters are not bundled in the repository.** Per `AGENTS.md` Section 5, audio binaries require explicit approval of size and licensing; `audio_master_source` therefore records the pending state and `audio_file`/`checksum` remain empty. `AudioService` will load masters placed at `assets/music/<filename_slug>.ogg|.mp3|.wav` (or manifest `audio_file`) and apply looping/gain, but currently reports missing masters as warnings and plays no music.
-- The provenance checklist in Section 6 remains **open** for every track until the audio masters are imported, checksummed, loop-authored, loudness-matched, and the sensitive-title audio content review (`D-011`) is completed.
+- `D-011` automated content check: the sensitive-title track (`orbital_lance.ogg`) was transcribed with `whisper.cpp` `tiny.en` and `base.en`; both returned only music markers (`(upbeat music)` / `[Music]`) and no lyrics or spoken samples. A human listening pass remains recommended before final release.
+- The provenance checklist in Section 6 is complete for all 8 bundled masters.
+
+## 8. Imported masters (2026-12-18)
+
+All source streams: YouTube `bestaudio` format 251, `matroska,webm` / Opus, 48 kHz stereo, 126.0–141.9 kbps, no cuts, full-track end-to-start loop, playback gain targeted to -16 LUFS with a -1 dBFS true-peak cap. File edits: transcoded to Ogg Vorbis q5 (48 kHz stereo) with playback gain in the manifest; stems: none.
+
+| Track ID | In-game label | File | Duration (s) | Loudness / gain | Output SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `main_menu` | Main Menu | `assets/music/main_menu.ogg` | 110.840 | -9.2 LUFS / -6.8 dB | `sha256:22cdc96f53853eeb1c6df6ca6207134f87119191ea1c1645f2a4247564c2a005` |
+| `claus` | CLAUS | `assets/music/claus.ogg` | 124.273 | -14.8 LUFS / -1.2 dB | `sha256:f0f58a27487a843aab6c8eab38fbecaa0812a9f63793f0f8e6b83de03cdd6a4c` |
+| `third_party` | Third Party | `assets/music/third_party.ogg` | 125.643 | -16.6 LUFS / +0.6 dB | `sha256:d3a10f47b8685fa737be4a3a924944ea52d586ea4261495072dcd87c5a32fff2` |
+| `negasanta_atnas` | NEGA-Santa (ATNAS) | `assets/music/negasanta_atnas.ogg` | 122.392 | -16.0 LUFS / -1.2 dB | `sha256:c3a76268bfc0f53cb5cd5a9c23b906223162e49de21f0e742f3ecbe3c0e1b54c` |
+| `great_ally` | The Great Ally | `assets/music/great_ally.ogg` | 116.518 | -15.3 LUFS / -0.7 dB | `sha256:56b9989c4b8c184456af2a7dbd4087a5d0891757b2f8473a691e9646a83b16ad` |
+| `iron_dome` | THE IRON DOME | `assets/music/iron_dome.ogg` | 119.072 | -14.1 LUFS / -2.0 dB | `sha256:4431a3ec3513bcca00ef9e80a89f568c562613330eab2926e6cca23fb7251ca4` |
+| `idf_theme` | IDF Theme | `assets/music/idf_theme.ogg` | 123.995 | -15.8 LUFS / -1.3 dB | `sha256:e946c914ab575791c46666cf7da656b0c063bf4e21ed2d85525b2d39fb192fec` |
+| `orbital_lance_bossfight` | Space Laser Bossfight | `assets/music/orbital_lance.ogg` | 109.412 | -13.0 LUFS / -3.0 dB | `sha256:e494994e595b63d0c05fe7cf76227afa4850e294f8aaa19c9603221d9ee102e9` |
+
+Source stream SHA-256 checksums and bitrates are recorded per track in `data/music_manifest.json` (`source_checksum`, `source_bitrate_kbps`, `source_format`, `source_duration_seconds`).

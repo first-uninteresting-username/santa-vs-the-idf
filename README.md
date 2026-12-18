@@ -78,7 +78,7 @@ Environment overrides:
 - `tests/m2_combat_test.gd` — armor/health, style events and decay, all four weapons, ammo/regen, splash/direct/rocket-jump math, shield/aura/budget, enemy attacks, parry, melee cooldown, mortar, drone, hound, spawn safety, arena flow, drops/pity, difficulty, death/checkpoint restart, secrets (273 checks).
 - `tests/m2_arena_loop_test.gd` — input-only autopilot clears the 20-enemy M2 arena loop without teleports or direct damage (8 checks).
 - `tests/m3_boss_campaign_test.gd` — all three bosses' phases/weak points/shields/plates/parries, all 7 campaign levels through real triggers/gates/exit, Boss Rush, Workshop Rush, profile unlocks and best results (439 checks).
-- `tests/data_save_settings_test.gd` — data validation, manifest/licensing/credits, locale coverage, sensitive-title rules, audio buses/SFX/preload warnings, save/settings atomic writes, backups, corrupt fallbacks, v1 migration, rebinding persistence, touch sampling (541 checks).
+- `tests/data_save_settings_test.gd` — data validation, manifest/audio files/checksums/loop loading, licensing/credits, locale coverage, sensitive-title rules, audio buses/SFX/preload, save/settings atomic writes, backups, corrupt fallbacks, v1 migration, rebinding persistence, touch sampling (645 checks).
 - `tests/game_scene_test.gd` — main menu, level select, credits, options, game scene, keyboard/mouse/touch fire, weapon switching/alt-fire, pause/resume, death/retry, debug tools, results, campaign profile save, menu-to-game launch (79 checks).
 
 ## Game content
@@ -151,22 +151,21 @@ All weapons are data-driven in `data/weapons.json`; switching completes in 0.09 
 
 ## Audio and licensing status
 
-- `data/music_manifest.json` contains all 8 cleared tracks with exact original titles, in-game labels, video IDs, source URLs, Raven Vector / TheRavenVector attribution, MIT evidence quotes, review date, allowed uses, attribution text, loop/gain metadata, and edits/stems fields.
+- `data/music_manifest.json` contains all 8 cleared tracks with exact original titles, in-game labels, video IDs, source URLs, Raven Vector / TheRavenVector attribution, MIT evidence quotes, review date, allowed uses, attribution text, source/output formats and bitrates, source/output SHA-256 checksums, loop points, gain, measured loudness/true peak, edits, and stems fields.
 - `services/credits_service.gd` and the in-game Credits panel include the required credit block, all 8 exact original titles, attribution lines, and the standard MIT license text with `Copyright (c) 2026 Raven Vector / TheRavenVector`.
 - `scripts/build_web.sh` injects `deploy/launch_credits.html` into the exported `index.html` so the launch page also carries the artist credit, channel link, all 8 exact titles, and the MIT notice.
 - The sensitive track's original title appears only in the license record, manifest, exact-title credits/launch-page attribution, and `CreditsService`; level/boss names, asset IDs, filenames, locale strings, and user-facing labels use **The Orbital Lance** / `orbital_lance`.
-- **Audio masters are not bundled in the repository** (AGENTS Section 5 requires explicit approval for audio binaries). `AudioService` preloads any masters supplied at `res://assets/music/<filename_slug>.ogg|.mp3|.wav` (or manifest `audio_file`), applies loop settings/gain, and otherwise logs a warning and runs silent music without crashing. Procedural SFX are original, generated at runtime, and routed through Music/SFX/UI/Voice buses with positional playback and music ducking for telegraphs.
-- Before release, import the 8 licensed masters (best public source per `D-012`), record format/bitrate/checksum/loop points/loudness matching in the manifest, and complete the `D-011` audio-content review of the sensitive-title track.
+- **All 8 licensed audio masters are bundled** at `assets/music/<filename_slug>.ogg` (15.5 MB total). On 2026-12-18 the best public YouTube `bestaudio` streams (format 251, WebM/Opus, 48 kHz stereo) were acquired in the Orchard cluster, transcoded to Ogg Vorbis q5, checksummed, full-track loop-enabled at runtime, and gain-matched toward -16 LUFS with a -1 dBFS true-peak cap. `AudioService` preloads them from manifest `audio_file` paths, applies looping and gain, and reports a warning if a file is missing. Procedural SFX remain original, generated at runtime, and routed through Music/SFX/UI/Voice buses with positional playback and music ducking for telegraphs.
+- The `D-011` automated speech check of the sensitive-title track (`whisper.cpp` tiny.en and base.en) returned only `(upbeat music)` / `[Music]` with no lyrics or spoken samples; this and the imported master details are recorded in `docs/ASSET_LICENSES.md`.
 
 ## Open release blockers
 
 These are user/hardware/release decisions or external validations that cannot be completed inside the repository alone:
 
-1. **Licensed music audio binaries:** all 8 masters are absent by design. M3/M4 acceptance requires `Main Menu` + `NEGA-Santa (ATNAS)` (M3) and all 8 tracks (M4) looping correctly and loudness-matched.
-2. **Sensitive-track audio review (`D-011`) and rating/age-gate review (`D-004`):** required before release candidate.
-3. **Manual playtest matrix:** real phone touch playthroughs, gamepad playthroughs, keyboard/mouse full campaign playthroughs, 30/60/144 rendered-fps verification on target hardware, reduced-effects/gamepad-only accessibility flow, and two external M3 playtesters. Headless automated checks and an exported-build browser boot are the only checks run here.
-4. **Container/performance validation:** very low-end phone and ~15-year-old PC 30 fps validation, process-memory measurement, and the container image test matrix require Docker/Podman and target hardware.
-5. **Art/audio final pass:** procedural low-poly greybox visuals and synth SFX are explicitly labelled pre-release placeholders; final production art/audio assets have not been commissioned.
+1. **Rating/age-gate review (`D-004`) and human listening confirmation:** the automated `D-011` speech check found no lyrics/spoken content on the sensitive-title track, but the formal M-rated release gate and a human listening pass remain before a final release candidate.
+2. **Manual playtest matrix:** real phone touch playthroughs, gamepad playthroughs, keyboard/mouse full campaign playthroughs, 30/60/144 rendered-fps verification on target hardware, reduced-effects/gamepad-only accessibility flow, and two external M3 playtesters. Headless automated checks and an exported-build browser boot are the only checks run here.
+3. **Container/performance validation:** very low-end phone and ~15-year-old PC 30 fps validation and process-memory measurement on the deployed build require target hardware.
+4. **Art/audio final pass:** procedural low-poly greybox visuals and synth SFX are explicitly labelled pre-release placeholders; final production art and remaining non-music audio assets have not been commissioned.
 
 ## Web delivery
 
@@ -182,6 +181,7 @@ The `Web` preset uses the Compatibility renderer, 1280×720 base viewport with e
 | `presentation/` | Presentation | `game.tscn`/`game.gd`, camera rig, weapon viewmodel, procedural enemy/boss visuals, M1 movement course |
 | `ui/` | UI | Main menu/level select/credits, pause, settings, results, combat HUD, M1 HUD, debug overlay, touch controls |
 | `data/` | Data | Movement tuning resource, M1 course, weapons, enemies/bosses, style, difficulties, campaign, 7 campaign levels + 3 extra levels, music manifest |
+| `assets/music/` | Audio assets | Eight bundled licensed Ogg Vorbis masters with Godot import metadata |
 | `services/` | Services | Asset registry/validation, save/profile, settings/rebinding, input service, audio service, credits, launch parameters |
 | `locale/` | Localization | English CSV string table (`D-006`) |
 | `tests/` | Tests | M0/M1/M2/M3/M4/data/save/settings/scene headless test scripts |

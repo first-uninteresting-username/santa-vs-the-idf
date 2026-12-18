@@ -69,7 +69,7 @@ static func track_credit_lines() -> String:
 
 
 static func full_credits_text() -> String:
-	return "SANTA VS THE IDF\n\nDesign, code, and procedural placeholder audio:\nSanta vs the IDF project contributors\n\nMUSIC\n%s\n\nTRACKS USED (EXACT ORIGINAL TITLES)\n%s\n\nLICENSE\n%s\n\nBUILD NOTE\nGreybox art and procedural sound effects are pre-release placeholders.\nLicensed audio masters must be imported and reviewed before release." % [required_credit_block(), track_credit_lines(), mit_license_text()]
+	return "SANTA VS THE IDF\n\nDesign, code, and procedural placeholder audio:\nSanta vs the IDF project contributors\n\nMUSIC\n%s\n\nTRACKS USED (EXACT ORIGINAL TITLES)\n%s\n\nLICENSE\n%s\n\nBUILD NOTE\nGreybox art and procedural sound effects are pre-release placeholders.\nLicensed music tracks are bundled under the MIT License." % [required_credit_block(), track_credit_lines(), mit_license_text()]
 
 
 static func validate_required_text(text: String) -> PackedStringArray:
