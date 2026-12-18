@@ -108,14 +108,18 @@ func _update_orb(delta: float) -> void:
 			_deactivate_orb(def.orb_fire_interval * 0.5)
 			return
 		var body_center: Vector3 = motor.position + Vector3(0.0, tuning.player_height * 0.55, 0.0)
-		var reach: float = def.orb_player_reach + def.orb_radius
-		if orb_position.distance_to(body_center) <= reach:
-			if motor.can_parry():
-				motor.register_parry_success()
-				orb_reflected = true
-				orb_velocity = motor.aim_direction() * def.orb_reflect_speed
-				orb_flight_time = 0.0
-				orb_position += orb_velocity * delta
+		var orb_distance: float = orb_position.distance_to(body_center)
+		var parry_reach: float = def.orb_player_reach + def.orb_radius
+		var hit_reach: float = tuning.player_radius + def.orb_radius
+		if orb_distance <= parry_reach and motor.can_parry():
+			motor.register_parry_success()
+			orb_reflected = true
+			orb_velocity = motor.aim_direction() * def.orb_reflect_speed
+			orb_flight_time = 0.0
+			orb_position += orb_velocity * delta
+			return
+		if orb_distance <= hit_reach:
+			if motor.invulnerability_left > 0.0:
 				return
 			_deactivate_orb(def.orb_fire_interval * 0.5)
 			event_player_hit = true

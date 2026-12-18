@@ -566,6 +566,34 @@ func _test_course_def_and_sim() -> void:
 	_ok(not sim.orb_active, "unparried orb deactivates")
 	_close(sim.motor.health, health_before, "M1 orb has no health damage", 0.001)
 
+	# Dash-start immunity: dashing through the orb avoids the hit.
+	sim.restart()
+	sim.motor.position = Vector3(0.0, 0.0, -33.0)
+	sim.motor.velocity = Vector3.ZERO
+	sim.motor.grounded = false
+	var dash_hit_seen: bool = false
+	var immune_overlap_seen: bool = false
+	var dashed_through: bool = false
+	for i: int in 180:
+		var frame := _zero_frame()
+		var body_center: Vector3 = sim.motor.position + Vector3(0.0, _tuning.player_height * 0.55, 0.0)
+		var hit_reach: float = _tuning.player_radius + def.orb_radius
+		if sim.orb_active and not sim.orb_reflected and not dashed_through and body_center.distance_to(sim.orb_position) <= 2.5:
+			frame.move = Vector2(0.0, 1.0)
+			frame.dash_pressed = true
+			dashed_through = true
+		sim.step(FIXED_DT, frame)
+		if dashed_through and sim.orb_active and not sim.orb_reflected and sim.motor.invulnerability_left > 0.0:
+			body_center = sim.motor.position + Vector3(0.0, _tuning.player_height * 0.55, 0.0)
+			if body_center.distance_to(sim.orb_position) <= hit_reach:
+				immune_overlap_seen = true
+		if sim.event_player_hit:
+			dash_hit_seen = true
+	_ok(dashed_through, "dash immunity test reaches the orb")
+	_ok(immune_overlap_seen, "dash moves the player through the orb while immune")
+	_ok(not dash_hit_seen, "dash-start immunity prevents the orb hit")
+	_ok(not sim.gate_open, "dodging the orb does not open the gate")
+
 	# Debug skip completes the course on the next tick.
 	sim.restart()
 	sim.debug_skip_arena()

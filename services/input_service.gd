@@ -35,6 +35,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_set_device(DEVICE_KBM)
 	elif event is InputEventMouseButton:
 		_set_device(DEVICE_KBM)
+	elif event is InputEventKey:
+		var key_event := event as InputEventKey
+		if key_event.pressed and not key_event.echo:
+			_set_device(DEVICE_KBM)
 	elif event is InputEventJoypadButton:
 		_set_device(DEVICE_GAMEPAD)
 	elif event is InputEventJoypadMotion:

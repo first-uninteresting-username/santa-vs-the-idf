@@ -115,6 +115,87 @@ func _run() -> void:
 	Input.parse_input_event(restart_release)
 	await physics_frame
 
+	# Keyboard + mouse events drive the same InputService path as touch.
+	_send_key(KEY_W, true)
+	await physics_frame
+	await physics_frame
+	await physics_frame
+	_ok(service.last_device == InputService.DEVICE_KBM, "keyboard press switches last device back to keyboard/mouse")
+	_ok(sim.motor.velocity.z < -0.5, "keyboard W drives forward movement in sim (vz=%.2f)" % sim.motor.velocity.z)
+	_send_key(KEY_W, false)
+	await physics_frame
+
+	_send_key(KEY_SPACE, true)
+	await physics_frame
+	await physics_frame
+	_ok(sim.motor.position.y > 0.1 or sim.motor.velocity.y > 0.0, "keyboard Space jumps in sim (y=%.2f)" % sim.motor.position.y)
+	_send_key(KEY_SPACE, false)
+	await physics_frame
+
+	var dash_before: int = sim.motor.dash_charges
+	_send_key(KEY_SHIFT, true)
+	await physics_frame
+	await physics_frame
+	_ok(sim.motor.dash_charges < dash_before, "keyboard Shift spends a dash charge (charges=%d)" % sim.motor.dash_charges)
+	_send_key(KEY_SHIFT, false)
+	await physics_frame
+
+	_send_key(KEY_F, true)
+	await physics_frame
+	await physics_frame
+	_ok(sim.motor.parry_window_left > 0.0, "keyboard F opens the parry window (window=%.2f)" % sim.motor.parry_window_left)
+	_send_key(KEY_F, false)
+	await physics_frame
+
+	# Keyboard restart action resets the course before gamepad checks.
+	_send_key(KEY_R, true)
+	await physics_frame
+	await physics_frame
+	_ok(sim.tick_count < 5, "keyboard R restarts the course sim (tick=%d)" % sim.tick_count)
+	_send_key(KEY_R, false)
+	await physics_frame
+
+	# Gamepad stick, A, B, and right-stick look.
+	_send_joy_axis(JOY_AXIS_LEFT_Y, -1.0)
+	await physics_frame
+	await physics_frame
+	await physics_frame
+	_ok(service.last_device == InputService.DEVICE_GAMEPAD, "gamepad stick switches last device to gamepad")
+	_ok(sim.motor.velocity.z < -0.5, "gamepad left stick drives forward movement in sim (vz=%.2f)" % sim.motor.velocity.z)
+	_send_joy_axis(JOY_AXIS_LEFT_Y, 0.0)
+	await physics_frame
+
+	_send_joy_button(JOY_BUTTON_A, true)
+	await physics_frame
+	await physics_frame
+	_ok(sim.motor.position.y > 0.1 or sim.motor.velocity.y > 0.0, "gamepad A jumps in sim (y=%.2f)" % sim.motor.position.y)
+	_send_joy_button(JOY_BUTTON_A, false)
+	await physics_frame
+
+	dash_before = sim.motor.dash_charges
+	_send_joy_button(JOY_BUTTON_B, true)
+	await physics_frame
+	await physics_frame
+	_ok(sim.motor.dash_charges < dash_before, "gamepad B spends a dash charge (charges=%d)" % sim.motor.dash_charges)
+	_send_joy_button(JOY_BUTTON_B, false)
+	await physics_frame
+
+	var yaw_before: float = sim.motor.yaw
+	_send_joy_axis(JOY_AXIS_RIGHT_X, 1.0)
+	await physics_frame
+	await physics_frame
+	_ok(sim.motor.yaw < yaw_before - 0.01, "gamepad right stick turns the view (yaw %.3f -> %.3f)" % [yaw_before, sim.motor.yaw])
+	_send_joy_axis(JOY_AXIS_RIGHT_X, 0.0)
+	await physics_frame
+
+	# Keyboard must switch device prompts back after gamepad use.
+	_send_key(KEY_W, true)
+	await physics_frame
+	await physics_frame
+	_ok(service.last_device == InputService.DEVICE_KBM, "keyboard press after gamepad restores keyboard/mouse device")
+	_send_key(KEY_W, false)
+	await physics_frame
+
 	# Debug overlay toggles on F1 in debug builds.
 	if OS.is_debug_build():
 		var f1 := InputEventKey.new()
@@ -156,6 +237,30 @@ func _run() -> void:
 	scene.queue_free()
 	await process_frame
 	_finish()
+
+
+func _send_key(key: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.physical_keycode = key
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _send_joy_button(button: JoyButton, pressed: bool) -> void:
+	var event := InputEventJoypadButton.new()
+	event.device = 0
+	event.button_index = button
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _send_joy_axis(axis: JoyAxis, value: float) -> void:
+	var event := InputEventJoypadMotion.new()
+	event.device = 0
+	event.axis = axis
+	event.axis_value = value
+	Input.parse_input_event(event)
 
 
 func _finish() -> void:
