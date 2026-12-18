@@ -1,0 +1,95 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://presentation/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://presentation/camera_rig.gd" id="2_camera"]
+[ext_resource type="Script" path="res://ui/combat_hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://ui/debug_overlay.gd" id="4_debug"]
+[ext_resource type="Script" path="res://ui/touch_controls.gd" id="5_touch"]
+[ext_resource type="Script" path="res://ui/pause_menu.gd" id="6_pause"]
+[ext_resource type="Script" path="res://ui/results_screen.gd" id="7_results"]
+[ext_resource type="Script" path="res://ui/settings_menu.gd" id="8_settings"]
+
+[sub_resource type="Environment" id="Environment_game"]
+background_mode = 1
+background_color = Color(0.047, 0.067, 0.094, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.7, 0.8, 1)
+ambient_light_energy = 0.58
+fog_enabled = true
+fog_light_color = Color(0.2, 0.25, 0.32, 1)
+fog_density = 0.006
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_game")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_energy = 1.15
+light_color = Color(0.86, 0.91, 1, 1)
+shadow_enabled = false
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 73.7
+script = ExtResource("2_camera")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_hud")
+
+[node name="DebugOverlay" type="Label" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 100.0
+offset_right = 640.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("4_debug")
+
+[node name="TouchControls" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_touch")
+
+[node name="PauseMenu" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_pause")
+
+[node name="ResultsScreen" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_results")
+
+[node name="SettingsMenu" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_settings")

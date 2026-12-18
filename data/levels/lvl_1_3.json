@@ -1,0 +1,954 @@
+{
+  "schema_version": 1,
+  "id": "LVL-1-3",
+  "act": 1,
+  "title_key": "UI_LEVEL_1_3",
+  "music_id": "negasanta_atnas",
+  "mode": "campaign",
+  "seed": 1303,
+  "spawn": {
+    "position": [
+      0.0,
+      0.05,
+      17.2
+    ],
+    "yaw": 0.0
+  },
+  "boxes": [
+    {
+      "id": "floor",
+      "center": [
+        0.0,
+        -0.5,
+        -25.0
+      ],
+      "size": [
+        30.0,
+        1.0,
+        90.0
+      ],
+      "color": "#5b6672"
+    },
+    {
+      "id": "wall_west",
+      "center": [
+        -15.25,
+        2.0,
+        -25.0
+      ],
+      "size": [
+        0.5,
+        4.0,
+        90.0
+      ],
+      "color": "#3c4752"
+    },
+    {
+      "id": "wall_east",
+      "center": [
+        15.25,
+        2.0,
+        -25.0
+      ],
+      "size": [
+        0.5,
+        4.0,
+        90.0
+      ],
+      "color": "#3c4752"
+    },
+    {
+      "id": "wall_back",
+      "center": [
+        0.0,
+        2.0,
+        20.25
+      ],
+      "size": [
+        31.0,
+        4.0,
+        0.5
+      ],
+      "color": "#3c4752"
+    },
+    {
+      "id": "wall_front",
+      "center": [
+        0.0,
+        2.0,
+        -70.25
+      ],
+      "size": [
+        31.0,
+        4.0,
+        0.5
+      ],
+      "color": "#3c4752"
+    },
+    {
+      "id": "gate_0",
+      "center": [
+        0.0,
+        2.0,
+        14.0
+      ],
+      "size": [
+        30.4,
+        4.0,
+        0.5
+      ],
+      "color": "#a7362d"
+    },
+    {
+      "id": "gate_1",
+      "center": [
+        0.0,
+        2.0,
+        -12.0
+      ],
+      "size": [
+        30.4,
+        4.0,
+        0.5
+      ],
+      "color": "#a7362d"
+    },
+    {
+      "id": "gate_2",
+      "center": [
+        0.0,
+        2.0,
+        -38.0
+      ],
+      "size": [
+        30.4,
+        4.0,
+        0.5
+      ],
+      "color": "#a7362d"
+    },
+    {
+      "id": "gate_3",
+      "center": [
+        0.0,
+        2.0,
+        -64.0
+      ],
+      "size": [
+        30.4,
+        4.0,
+        0.5
+      ],
+      "color": "#a7362d"
+    },
+    {
+      "id": "arena_1_platform_east",
+      "center": [
+        9.5,
+        0.65,
+        1.0
+      ],
+      "size": [
+        7.0,
+        1.3,
+        8.0
+      ],
+      "color": "#7b4b45"
+    },
+    {
+      "id": "arena_1_step_east",
+      "center": [
+        6.0,
+        0.35,
+        1.0
+      ],
+      "size": [
+        1.5,
+        0.7,
+        3.0
+      ],
+      "color": "#8f5b52"
+    },
+    {
+      "id": "arena_1_platform_west",
+      "center": [
+        -9.5,
+        0.55,
+        1.0
+      ],
+      "size": [
+        7.0,
+        1.1,
+        8.0
+      ],
+      "color": "#3f6f63"
+    },
+    {
+      "id": "arena_1_step_west",
+      "center": [
+        -6.0,
+        0.3,
+        1.0
+      ],
+      "size": [
+        1.5,
+        0.6,
+        3.0
+      ],
+      "color": "#4e8274"
+    },
+    {
+      "id": "arena_2_platform_east",
+      "center": [
+        9.5,
+        0.65,
+        -25.0
+      ],
+      "size": [
+        7.0,
+        1.3,
+        8.0
+      ],
+      "color": "#7b4b45"
+    },
+    {
+      "id": "arena_2_step_east",
+      "center": [
+        6.0,
+        0.35,
+        -25.0
+      ],
+      "size": [
+        1.5,
+        0.7,
+        3.0
+      ],
+      "color": "#8f5b52"
+    },
+    {
+      "id": "arena_2_platform_west",
+      "center": [
+        -9.5,
+        0.55,
+        -25.0
+      ],
+      "size": [
+        7.0,
+        1.1,
+        8.0
+      ],
+      "color": "#3f6f63"
+    },
+    {
+      "id": "arena_2_step_west",
+      "center": [
+        -6.0,
+        0.3,
+        -25.0
+      ],
+      "size": [
+        1.5,
+        0.6,
+        3.0
+      ],
+      "color": "#4e8274"
+    },
+    {
+      "id": "arena_3_platform_east",
+      "center": [
+        9.5,
+        0.65,
+        -51.0
+      ],
+      "size": [
+        7.0,
+        1.3,
+        8.0
+      ],
+      "color": "#7b4b45"
+    },
+    {
+      "id": "arena_3_step_east",
+      "center": [
+        6.0,
+        0.35,
+        -51.0
+      ],
+      "size": [
+        1.5,
+        0.7,
+        3.0
+      ],
+      "color": "#8f5b52"
+    },
+    {
+      "id": "arena_3_platform_west",
+      "center": [
+        -9.5,
+        0.55,
+        -51.0
+      ],
+      "size": [
+        7.0,
+        1.1,
+        8.0
+      ],
+      "color": "#3f6f63"
+    },
+    {
+      "id": "arena_3_step_west",
+      "center": [
+        -6.0,
+        0.3,
+        -51.0
+      ],
+      "size": [
+        1.5,
+        0.6,
+        3.0
+      ],
+      "color": "#4e8274"
+    }
+  ],
+  "exit": {
+    "min": [
+      -3.0,
+      0.0,
+      -69.0
+    ],
+    "max": [
+      3.0,
+      2.5,
+      -65.2
+    ]
+  },
+  "pickups": [
+    {
+      "kind": "armor",
+      "amount": 25,
+      "position": [
+        0.0,
+        0.25,
+        17.2
+      ]
+    },
+    {
+      "kind": "health",
+      "amount": 10,
+      "position": [
+        9.5,
+        1.55,
+        1.0
+      ]
+    },
+    {
+      "kind": "armor",
+      "amount": 10,
+      "position": [
+        -9.5,
+        1.35,
+        -25.0
+      ]
+    }
+  ],
+  "arenas": [
+    {
+      "id": "arena_1",
+      "trigger_min": [
+        -14.0,
+        0.0,
+        -10.4
+      ],
+      "trigger_max": [
+        14.0,
+        8.0,
+        12.4
+      ],
+      "bounds_min": [
+        -14.5,
+        -0.5,
+        -11.8
+      ],
+      "bounds_max": [
+        14.5,
+        8.0,
+        13.8
+      ],
+      "entry": {
+        "position": [
+          0.0,
+          0.05,
+          11.4
+        ],
+        "yaw": 0.0
+      },
+      "barrier_ids": [
+        "gate_0",
+        "gate_1"
+      ],
+      "traversal_lanes": 2,
+      "vertical_option": "raised_platforms_with_steps",
+      "spawn_points": [
+        {
+          "id": "entry_left",
+          "position": [
+            -4.5,
+            0.05,
+            9.5
+          ]
+        },
+        {
+          "id": "entry_right",
+          "position": [
+            4.5,
+            0.05,
+            9.5
+          ]
+        },
+        {
+          "id": "side_near_left",
+          "position": [
+            -11.0,
+            0.05,
+            11.0
+          ]
+        },
+        {
+          "id": "side_near_right",
+          "position": [
+            11.0,
+            0.05,
+            11.0
+          ]
+        },
+        {
+          "id": "center",
+          "position": [
+            0.0,
+            0.05,
+            1.0
+          ]
+        },
+        {
+          "id": "mid_left",
+          "position": [
+            -4.5,
+            0.05,
+            1.0
+          ]
+        },
+        {
+          "id": "mid_right",
+          "position": [
+            4.5,
+            0.05,
+            1.0
+          ]
+        },
+        {
+          "id": "far_center",
+          "position": [
+            0.0,
+            0.05,
+            -7.5
+          ]
+        },
+        {
+          "id": "far_left",
+          "position": [
+            -11.0,
+            0.05,
+            -9.0
+          ]
+        },
+        {
+          "id": "far_right",
+          "position": [
+            11.0,
+            0.05,
+            -9.0
+          ]
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": "EN-TROOPER",
+              "count": 3,
+              "spawn_points": [
+                "entry_left",
+                "entry_right",
+                "side_near_left"
+              ]
+            },
+            {
+              "id": "EN-DRONE",
+              "count": 2,
+              "spawn_points": [
+                "side_near_left",
+                "side_near_right"
+              ]
+            }
+          ],
+          "delay": 1.0
+        },
+        {
+          "enemies": [
+            {
+              "id": "EN-SHIELD",
+              "count": 2,
+              "spawn_points": [
+                "side_near_right",
+                "center"
+              ]
+            },
+            {
+              "id": "EN-TROOPER",
+              "count": 2,
+              "spawn_points": [
+                "mid_left",
+                "mid_right"
+              ]
+            }
+          ],
+          "delay": 1.0
+        }
+      ],
+      "guaranteed_drops": [
+        {
+          "kind": "health",
+          "amount": 10,
+          "position": [
+            0.0,
+            0.25,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arena_2",
+      "trigger_min": [
+        -14.0,
+        0.0,
+        -36.4
+      ],
+      "trigger_max": [
+        14.0,
+        8.0,
+        -13.6
+      ],
+      "bounds_min": [
+        -14.5,
+        -0.5,
+        -37.8
+      ],
+      "bounds_max": [
+        14.5,
+        8.0,
+        -12.2
+      ],
+      "entry": {
+        "position": [
+          0.0,
+          0.05,
+          -14.6
+        ],
+        "yaw": 0.0
+      },
+      "barrier_ids": [
+        "gate_1",
+        "gate_2"
+      ],
+      "traversal_lanes": 2,
+      "vertical_option": "raised_platforms_with_steps",
+      "spawn_points": [
+        {
+          "id": "entry_left",
+          "position": [
+            -4.5,
+            0.05,
+            -16.5
+          ]
+        },
+        {
+          "id": "entry_right",
+          "position": [
+            4.5,
+            0.05,
+            -16.5
+          ]
+        },
+        {
+          "id": "side_near_left",
+          "position": [
+            -11.0,
+            0.05,
+            -15.0
+          ]
+        },
+        {
+          "id": "side_near_right",
+          "position": [
+            11.0,
+            0.05,
+            -15.0
+          ]
+        },
+        {
+          "id": "center",
+          "position": [
+            0.0,
+            0.05,
+            -25.0
+          ]
+        },
+        {
+          "id": "mid_left",
+          "position": [
+            -4.5,
+            0.05,
+            -25.0
+          ]
+        },
+        {
+          "id": "mid_right",
+          "position": [
+            4.5,
+            0.05,
+            -25.0
+          ]
+        },
+        {
+          "id": "far_center",
+          "position": [
+            0.0,
+            0.05,
+            -33.5
+          ]
+        },
+        {
+          "id": "far_left",
+          "position": [
+            -11.0,
+            0.05,
+            -35.0
+          ]
+        },
+        {
+          "id": "far_right",
+          "position": [
+            11.0,
+            0.05,
+            -35.0
+          ]
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": "EN-SHIELD",
+              "count": 2,
+              "spawn_points": [
+                "entry_left",
+                "entry_right"
+              ]
+            },
+            {
+              "id": "EN-DRONE",
+              "count": 2,
+              "spawn_points": [
+                "side_near_left",
+                "side_near_right"
+              ]
+            },
+            {
+              "id": "EN-TROOPER",
+              "count": 1,
+              "spawn_points": [
+                "center"
+              ]
+            }
+          ],
+          "delay": 1.0
+        },
+        {
+          "enemies": [
+            {
+              "id": "EN-TROOPER",
+              "count": 2,
+              "spawn_points": [
+                "side_near_right",
+                "center"
+              ]
+            },
+            {
+              "id": "EN-DRONE",
+              "count": 2,
+              "spawn_points": [
+                "mid_left",
+                "mid_right"
+              ]
+            }
+          ],
+          "delay": 1.0
+        },
+        {
+          "enemies": [
+            {
+              "id": "EN-TROOPER",
+              "count": 4,
+              "spawn_points": [
+                "mid_right",
+                "far_center",
+                "far_left",
+                "far_right"
+              ]
+            },
+            {
+              "id": "EN-SHIELD",
+              "count": 2,
+              "spawn_points": [
+                "far_left",
+                "far_right"
+              ]
+            }
+          ],
+          "delay": 1.0
+        }
+      ],
+      "guaranteed_drops": [
+        {
+          "kind": "armor",
+          "amount": 10,
+          "position": [
+            0.0,
+            0.25,
+            -25.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arena_3",
+      "trigger_min": [
+        -14.0,
+        0.0,
+        -62.4
+      ],
+      "trigger_max": [
+        14.0,
+        8.0,
+        -39.6
+      ],
+      "bounds_min": [
+        -14.5,
+        -0.5,
+        -63.8
+      ],
+      "bounds_max": [
+        14.5,
+        8.0,
+        -38.2
+      ],
+      "entry": {
+        "position": [
+          0.0,
+          0.05,
+          -40.6
+        ],
+        "yaw": 0.0
+      },
+      "barrier_ids": [
+        "gate_2",
+        "gate_3"
+      ],
+      "traversal_lanes": 2,
+      "vertical_option": "raised_platforms_with_steps",
+      "spawn_points": [
+        {
+          "id": "entry_left",
+          "position": [
+            -4.5,
+            0.05,
+            -42.5
+          ]
+        },
+        {
+          "id": "entry_right",
+          "position": [
+            4.5,
+            0.05,
+            -42.5
+          ]
+        },
+        {
+          "id": "side_near_left",
+          "position": [
+            -11.0,
+            0.05,
+            -41.0
+          ]
+        },
+        {
+          "id": "side_near_right",
+          "position": [
+            11.0,
+            0.05,
+            -41.0
+          ]
+        },
+        {
+          "id": "center",
+          "position": [
+            0.0,
+            0.05,
+            -51.0
+          ]
+        },
+        {
+          "id": "mid_left",
+          "position": [
+            -4.5,
+            0.05,
+            -51.0
+          ]
+        },
+        {
+          "id": "mid_right",
+          "position": [
+            4.5,
+            0.05,
+            -51.0
+          ]
+        },
+        {
+          "id": "far_center",
+          "position": [
+            0.0,
+            0.05,
+            -59.5
+          ]
+        },
+        {
+          "id": "far_left",
+          "position": [
+            -11.0,
+            0.05,
+            -61.0
+          ]
+        },
+        {
+          "id": "far_right",
+          "position": [
+            11.0,
+            0.05,
+            -61.0
+          ]
+        }
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {
+              "id": "EN-TROOPER",
+              "count": 3,
+              "spawn_points": [
+                "entry_left",
+                "entry_right",
+                "side_near_left"
+              ]
+            }
+          ],
+          "delay": 1.0
+        },
+        {
+          "enemies": [
+            {
+              "id": "EN-SHIELD",
+              "count": 2,
+              "spawn_points": [
+                "side_near_right",
+                "center"
+              ]
+            },
+            {
+              "id": "EN-DRONE",
+              "count": 2,
+              "spawn_points": [
+                "mid_left",
+                "mid_right"
+              ]
+            }
+          ],
+          "delay": 1.0
+        },
+        {
+          "enemies": [
+            {
+              "id": "BOSS-NEGA-SANTA",
+              "count": 1,
+              "spawn_points": [
+                "mid_right"
+              ]
+            }
+          ],
+          "delay": 1.0
+        }
+      ],
+      "guaranteed_drops": [
+        {
+          "kind": "health",
+          "amount": 10,
+          "position": [
+            0.0,
+            0.25,
+            -51.0
+          ]
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "east_high",
+      "label_key": "UI_SECRET_EAST_HIGH",
+      "min": [
+        7.2,
+        1.3,
+        -2.8
+      ],
+      "max": [
+        12.8,
+        3.5,
+        4.8
+      ],
+      "position": [
+        9.5,
+        1.3,
+        1.0
+      ]
+    },
+    {
+      "id": "west_high",
+      "label_key": "UI_SECRET_WEST_HIGH",
+      "min": [
+        -12.8,
+        1.1,
+        -2.8
+      ],
+      "max": [
+        -7.2,
+        3.3000000000000003,
+        4.8
+      ],
+      "position": [
+        -9.5,
+        1.1,
+        1.0
+      ]
+    }
+  ]
+}

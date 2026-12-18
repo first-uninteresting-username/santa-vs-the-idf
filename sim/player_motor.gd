@@ -18,8 +18,12 @@ var yaw: float = 0.0
 var pitch: float = 0.0
 var grounded: bool = false
 var health: float = 100.0
+var armor: float = 0.0
+var max_armor: float = 100.0
+var dead: bool = false
 var god_mode: bool = false
 var noclip: bool = false
+var dash_recharge_rate_multiplier: float = 1.0
 
 # Movement state
 var coyote_left: float = 0.0
@@ -71,7 +75,32 @@ func respawn() -> void:
 	parry_window_left = 0.0
 	parry_cooldown_left = 0.0
 	health = tuning.health_cap
+	armor = 0.0
+	dead = false
 	event_respawned = true
+
+
+## Applies the Section 5.4 armor formula: armor absorbs min(60% of incoming, current armor)
+## and the remainder reduces health. Returns absorbed armor, health loss, and applied total.
+func take_damage(amount: float, bypass_invulnerability: bool = false) -> Dictionary:
+	var result: Dictionary = {"applied": 0.0, "armor": 0.0, "health": 0.0}
+	if amount <= 0.0 or dead or god_mode:
+		return result
+	if invulnerability_left > 0.0 and not bypass_invulnerability:
+		return result
+	var armor_absorbed: float = minf(0.6 * amount, armor)
+	armor = maxf(0.0, armor - armor_absorbed)
+	var health_loss: float = amount - armor_absorbed
+	var previous_health: float = health
+	health = maxf(0.0, health - health_loss)
+	health_loss = previous_health - health
+	if health <= 0.0:
+		health = 0.0
+		dead = true
+	result["armor"] = armor_absorbed
+	result["health"] = health_loss
+	result["applied"] = armor_absorbed + health_loss
+	return result
 
 
 func forward() -> Vector3:
@@ -122,6 +151,9 @@ func register_parry_success() -> bool:
 
 func step(delta: float, input: InputFrame, world: CollisionWorld) -> void:
 	_clear_events()
+	if dead:
+		velocity = Vector3.ZERO
+		return
 	var was_on_floor: bool = grounded
 
 	# 1. Advance timers and dash recharge.
@@ -142,7 +174,7 @@ func step(delta: float, input: InputFrame, world: CollisionWorld) -> void:
 			event_dash_ended = true
 
 	if dash_charges < tuning.dash_max_charges:
-		dash_recharge_timer += delta
+		dash_recharge_timer += delta * maxf(dash_recharge_rate_multiplier, 0.0)
 		if dash_recharge_timer >= tuning.dash_recharge_time - TIMER_EPSILON:
 			dash_recharge_timer -= tuning.dash_recharge_time
 			dash_charges += 1

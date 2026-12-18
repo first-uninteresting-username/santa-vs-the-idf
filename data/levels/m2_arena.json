@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "M2_ARENA",
+  "act": 0,
+  "title_key": "UI_LEVEL_M2_ARENA",
+  "music_id": "claus",
+  "mode": "combat_prototype",
+  "seed": 20261218,
+  "spawn": {"position": [0.0, 0.05, 19.0], "yaw": 0.0},
+  "boxes": [
+    {"id": "floor", "center": [0.0, -0.5, 2.5], "size": [30.0, 1.0, 39.0], "color": "#5b6772"},
+    {"id": "wall_west", "center": [-15.25, 2.0, 2.5], "size": [0.5, 4.0, 39.0], "color": "#3d4852"},
+    {"id": "wall_east", "center": [15.25, 2.0, 2.5], "size": [0.5, 4.0, 39.0], "color": "#3d4852"},
+    {"id": "wall_back", "center": [0.0, 2.0, 22.25], "size": [31.0, 4.0, 0.5], "color": "#3d4852"},
+    {"id": "wall_front", "center": [0.0, 2.0, -17.25], "size": [31.0, 4.0, 0.5], "color": "#3d4852"},
+    {"id": "platform_east", "center": [9.5, 0.75, -2.0], "size": [7.0, 1.5, 10.0], "color": "#7b4b45"},
+    {"id": "step_east", "center": [5.75, 0.4, -2.0], "size": [1.5, 0.8, 3.0], "color": "#8f5b52"},
+    {"id": "platform_west", "center": [-9.5, 0.6, 2.0], "size": [7.0, 1.2, 9.0], "color": "#3f6f63"},
+    {"id": "step_west", "center": [-5.75, 0.35, 2.0], "size": [1.5, 0.7, 3.0], "color": "#4e8274"},
+    {"id": "gate_entry", "center": [0.0, 2.0, 14.0], "size": [30.4, 4.0, 0.5], "color": "#a7362d"},
+    {"id": "gate_exit", "center": [0.0, 2.0, -14.0], "size": [30.4, 4.0, 0.5], "color": "#a7362d"}
+  ],
+  "exit": {"min": [-3.0, 0.0, -16.6], "max": [3.0, 2.5, -15.0]},
+  "pickups": [
+    {"kind": "armor", "amount": 25, "position": [-4.0, 0.25, 17.5]}
+  ],
+  "arenas": [
+    {
+      "id": "arena_1",
+      "trigger_min": [-14.0, 0.0, 5.0],
+      "trigger_max": [14.0, 8.0, 13.2],
+      "bounds_min": [-14.5, -0.5, -13.5],
+      "bounds_max": [14.5, 8.0, 13.5],
+      "entry": {"position": [0.0, 0.05, 12.5], "yaw": 0.0},
+      "barrier_ids": ["gate_entry", "gate_exit"],
+      "traversal_lanes": 2,
+      "vertical_option": "raised_platforms",
+      "spawn_points": [
+        {"id": "north_east", "position": [11.0, 0.05, -12.0]},
+        {"id": "north_west", "position": [-11.0, 0.05, -12.0]},
+        {"id": "north_center", "position": [0.0, 0.05, -12.5]},
+        {"id": "north_mid_east", "position": [4.0, 0.05, -11.0]},
+        {"id": "south_east", "position": [11.0, 0.05, 9.5]},
+        {"id": "south_west", "position": [-11.0, 0.05, 9.0]},
+        {"id": "east_lane", "position": [12.0, 0.05, 5.0]},
+        {"id": "west_lane", "position": [-11.0, 0.05, -8.0]},
+        {"id": "mid_north", "position": [-4.0, 0.05, -11.0]}
+      ],
+      "waves": [
+        {
+          "enemies": [
+            {"id": "EN-TROOPER", "count": 4, "spawn_points": ["north_east", "north_west", "north_center", "mid_north"]}
+          ]
+        },
+        {
+          "enemies": [
+            {"id": "EN-TROOPER", "count": 3, "spawn_points": ["east_lane", "west_lane", "north_center"]},
+            {"id": "EN-SHIELD", "count": 2, "spawn_points": ["north_mid_east", "mid_north"]}
+          ]
+        },
+        {
+          "enemies": [
+            {"id": "EN-TROOPER", "count": 2, "spawn_points": ["north_east", "north_west"]},
+            {"id": "EN-SHIELD", "count": 3, "spawn_points": ["south_west", "south_east", "north_center"]}
+          ]
+        },
+        {
+          "enemies": [
+            {"id": "EN-TROOPER", "count": 4, "spawn_points": ["north_east", "north_west", "east_lane", "west_lane"]},
+            {"id": "EN-SHIELD", "count": 2, "spawn_points": ["mid_north", "north_center"]}
+          ]
+        }
+      ],
+      "guaranteed_drops": [
+        {"kind": "health", "amount": 10, "position": [0.0, 0.25, -10.0]}
+      ]
+    }
+  ],
+  "secrets": [
+    {"id": "east_high_ground", "label_key": "UI_SECRET_EAST_HIGH", "min": [6.5, 1.5, -6.5], "max": [12.5, 3.6, -1.5], "position": [9.5, 1.5, -2.0]},
+    {"id": "west_high_ground", "label_key": "UI_SECRET_WEST_HIGH", "min": [-12.5, 1.2, -2.0], "max": [-6.5, 3.4, 6.0], "position": [-9.5, 1.2, 2.0]}
+  ]
+}

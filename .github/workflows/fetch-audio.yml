@@ -1,0 +1,40 @@
+name: Fetch licensed music sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install yt-dlp
+        run: python3 -m pip install --user --upgrade yt-dlp
+
+      - name: Download licensed bestaudio sources
+        run: |
+          set -euo pipefail
+          mkdir -p music-source
+          while read -r slug video_id; do
+            echo "Downloading ${slug} (${video_id})"
+            yt-dlp --no-playlist --write-info-json -f "bestaudio/best" \
+              -o "music-source/${slug}.%(ext)s" \
+              "https://www.youtube.com/watch?v=${video_id}"
+          done <<'EOF'
+          main_menu CInALp4d-YI
+          claus sPIpFopR400
+          third_party RKMGnTKMoGo
+          negasanta_atnas hua533TQ0YI
+          great_ally 36U_5GN0jeA
+          iron_dome r5q332Mxf-M
+          idf_theme uNPBX36npyI
+          orbital_lance pO6ysVryL7I
+          EOF
+
+      - name: Upload downloaded music sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-source
+          path: music-source

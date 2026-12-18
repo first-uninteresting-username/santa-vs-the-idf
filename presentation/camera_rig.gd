@@ -8,12 +8,21 @@ var eye_height: float = 1.65
 var _bob_phase: float = 0.0
 var _dash_kick: float = 0.0
 var _landing_dip: float = 0.0
+var _shake_strength: float = 0.0
+var _shake_phase: float = 0.0
 
 
 func on_respawn() -> void:
 	_bob_phase = 0.0
 	_dash_kick = 0.0
 	_landing_dip = 0.0
+	_shake_strength = 0.0
+
+
+func add_shake(amount: float) -> void:
+	if not settings.screen_shake_enabled or settings.reduced_effects:
+		return
+	_shake_strength = clampf(maxf(_shake_strength, amount), 0.0, 1.5)
 
 
 func on_dash_started() -> void:
@@ -48,12 +57,21 @@ func update_view(
 	_dash_kick = move_toward(_dash_kick, 0.0, delta * 6.0)
 	_landing_dip = move_toward(_landing_dip, 0.0, delta * 4.5)
 	target.y -= _landing_dip * _landing_dip * 0.16
+	var shake_pitch: float = 0.0
+	var shake_roll: float = 0.0
+	if settings.screen_shake_enabled and not settings.reduced_effects and _shake_strength > 0.0:
+		_shake_phase += delta * 42.0
+		shake_pitch = sin(_shake_phase) * 0.018 * _shake_strength
+		shake_roll = cos(_shake_phase * 0.83) * 0.014 * _shake_strength
+		_shake_strength = move_toward(_shake_strength, 0.0, delta * 3.2)
+	else:
+		_shake_strength = 0.0
 
 	position = target
 	rotation = Vector3(
-		pitch + _dash_kick * 0.035,
+		pitch + _dash_kick * 0.035 + shake_pitch,
 		yaw,
-		-_dash_kick * 0.025
+		-_dash_kick * 0.025 + shake_roll
 	)
 
 	var aspect: float = 16.0 / 9.0

@@ -10,11 +10,13 @@ The authoritative game requirements live in [`docs/GAME_SPEC.md`](docs/GAME_SPEC
 
 ## 2. Current state
 
-- Project stage: pre-production; M0 baseline complete, M1 movement prototype in progress.
+- Project stage: M2–M4 implementation complete as a greybox/procedural build with automated checks green; formal release gates remain open pending licensed music masters, the `D-011` sensitive-track audio review, manual playtests, container validation, and target-hardware performance checks.
 - Engine and language: **Godot 4.7.2 stable** with typed GDScript (`D-001` resolved). Do not change the pinned engine version without a new decision.
 - Platform: web build delivered in a container image built from a `Containerfile`, targeting phone browsers and ~15-year-old PCs (`D-002`, `D-009`).
 - Project baseline (M0): Godot 4.7.2 project in Compatibility renderer mode, externalized English strings, required audio buses, layer directories from `docs/GAME_SPEC.md` Section 15.3, single-threaded Web export preset, and an nginx `Containerfile` serving the web build.
-- M1 movement prototype: greybox course (`presentation/movement_course.tscn`) with fixed-60 Hz player motor in `sim/`, data-driven tuning (`data/movement_tuning.tres`) and course (`data/movement_course.json`), keyboard/mouse, gamepad and touch input, HUD, and a debug-build-only overlay. Headless tests live in `tests/m1_movement_test.gd` and `tests/m1_scene_test.gd`. M1 gate still needs manual playthroughs on all input devices and 30/60/144 fps verification.
+- M1 movement prototype: greybox course (`presentation/movement_course.tscn`) with fixed-60 Hz player motor in `sim/`, data-driven tuning (`data/movement_tuning.tres`) and course (`data/movement_course.json`), keyboard/mouse, gamepad and touch input, HUD, and a debug-build-only overlay. Headless tests live in `tests/m1_movement_test.gd`, `tests/m1_scene_test.gd`, and `tests/m1_course_playthrough_test.gd`.
+- M2–M4 greybox implementation: data-driven weapons, enemies/bosses, style meter, difficulties, 7-level campaign, M2 arena, Workshop Rush, Boss Rush, save/settings persistence and migration, combat HUD, pause/results/settings/credits/level-select menus, procedural low-poly visuals and original procedural SFX, plus licensed-music manifest/credits hooks. Headless suites cover combat, input-only arena autopilot, boss/campaign/rush traversal, data/licensing/locale/save/settings/input, and scene integration.
+- Licensed music masters are not bundled in the repository; `data/music_manifest.json`, `CreditsService`, and the launch-page credits overlay are in place. M3/M4 music gates and `D-011` remain open until masters are imported, checksummed, loop-authored, loudness-matched, and content-reviewed.
 - Build, check, and container commands are documented in `README.md`; use those scripts rather than inventing new entry points.
 
 ## 3. Design pillars

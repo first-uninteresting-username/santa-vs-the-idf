@@ -115,3 +115,11 @@ Before a track enters a build, record all of the following in the music manifest
 - [ ] Whether stems or adaptive layers were created
 - [ ] File name in the repository or external asset staging area
 - [ ] Confirmation that the track is used only in its assigned slot or that the spec has been updated
+
+## 7. Implementation status (2026-12-18)
+
+- `data/music_manifest.json` contains all 8 in-scope tracks with exact original titles, in-game labels, video IDs, source URLs, artist credit, SPDX `MIT`, evidence quotes, review date, allowed uses, attribution text, gain, edits/stems, preload groups, and explicit `audio_file`/`checksum` fields.
+- The manifest validation code checks exact titles against this license record and enforces that the sensitive original title is not used in level IDs, title keys, enemy/weapon definitions, track IDs, filename slugs, in-game labels, or locale strings.
+- `CreditsService` (in-game Credits panel) and `deploy/launch_credits.html` (injected into the exported launch page) contain the artist credit, channel link, all 8 exact original titles, per-track attribution, and the standard MIT notice with `Copyright (c) 2026 Raven Vector / TheRavenVector`.
+- **Audio masters are not bundled in the repository.** Per `AGENTS.md` Section 5, audio binaries require explicit approval of size and licensing; `audio_master_source` therefore records the pending state and `audio_file`/`checksum` remain empty. `AudioService` will load masters placed at `assets/music/<filename_slug>.ogg|.mp3|.wav` (or manifest `audio_file`) and apply looping/gain, but currently reports missing masters as warnings and plays no music.
+- The provenance checklist in Section 6 remains **open** for every track until the audio masters are imported, checksummed, loop-authored, loudness-matched, and the sensitive-title audio content review (`D-011`) is completed.

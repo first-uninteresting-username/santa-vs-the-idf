@@ -2,8 +2,8 @@
 
 | Field | Value |
 | --- | --- |
-| Document status | Draft v0.3 |
-| Date | 2026-12-17 |
+| Document status | Draft v0.4 |
+| Date | 2026-12-18 |
 | Scope | Gameplay, content, UX, audio, technical baseline, delivery |
 | Authority | Source of truth for intended game behavior |
 | Companion documents | [`AGENTS.md`](../AGENTS.md), [`docs/ASSET_LICENSES.md`](ASSET_LICENSES.md) |
@@ -118,6 +118,8 @@ Be a one-man blizzard: dash through a kill zone, parry a rocket back into its se
 - `REQ-PARRY-005`: Parry timing MUST NOT change with difficulty. Enemy attack telegraphs MUST remain at least 0.35 seconds on all difficulties.
 - `REQ-PARRY-006`: The parry MUST have distinct start, active, success, and failure feedback in animation, audio, and HUD.
 
+Implementation clarification (v0.4): a parry input while the parry is on cooldown and its active window is closed performs the 30-damage normal melee swing with no defensive parry window, limited by a separate 0.5-second melee-swing cooldown; a successful parry consumes the active window and refunds one dash charge while healing 10 health.
+
 ### 5.4 Damage, death, and recovery
 
 - `REQ-HEALTH-001`: Incoming damage MUST be applied to armor first. Armor absorbs `min(0.6 × incoming damage, current armor)` and the remainder reduces health. When armor is depleted, all further damage reduces health.
@@ -151,6 +153,7 @@ Be a one-man blizzard: dash through a kill zone, parry a rocket back into its se
 Weapon tuning notes:
 
 - Splash damage MUST fall off linearly from full damage at the inner radius to 10% at the outer radius. Direct hits apply direct and splash damage according to a documented, testable formula.
+  - Implementation (v0.4): splash is full for distance ≤ inner radius, linearly interpolates from 100% to 10% between inner and outer radius, equals 10% at exactly the outer radius, and is 0 beyond it. A direct-hit rocket applies direct damage plus full splash damage to the directly hit enemy.
 - The Reindeer Launcher MUST apply enough self-knockback to enable rocket jumping without requiring a specific jump technique.
 - The Sleigh-Bell Rail charge MUST be visible in both the weapon and crosshair. Charge progress MUST NOT be lost when switching weapons; it cancels instead.
 - Weapon acquisition order across the campaign: Carbine (start), Coalburst (Act 1), Reindeer Launcher (Act 1 late), Sleigh-Bell Rail (Act 2).
@@ -245,6 +248,8 @@ Signal Officer specifics: the aura MUST be shown with a ground ring and a visibl
 - `REQ-BOSS-004`: Boss attacks MUST respect the same telegraph minimums as regular enemies unless an attack is part of a continuous, clearly visible beam or hazard.
 - `REQ-BOSS-005`: Boss names, portraits, and dialogue are fictional archetypes, not depictions of real people.
 
+Implementation clarification (v0.4): boss phase transitions clamp health at the next phase threshold, release any attack commitment, and apply invulnerability for `transition_time` (≤ 3 seconds) while queuing adds/turrets. Orbital Lance armor plates absorb damage before health and must all be broken to expose the weak-point core; Iron Dome's vent is exposed during its recovery window after an attack.
+
 ## 10. Campaign and Level Design
 
 ### 10.1 Structure
@@ -310,6 +315,8 @@ Difficulty changes enemy pressure only. It MUST NOT change parry timing, enemy t
 - `REQ-DIFF-001`: Difficulty MUST be selectable at campaign start and before any level replay. Mid-level difficulty changes are not allowed; the selected difficulty MUST be stored with results.
 - `REQ-DIFF-002`: All difficulties MUST remain completable without taking damage in principle; no difficulty may introduce unavoidable hits.
 - `REQ-DIFF-003`: Difficulty labels are flavor text; numeric modifiers are the authoritative definition of each mode.
+
+Implementation clarification (v0.4): the enemy health multiplier scales both enemy health and Riot Shield health; the fire-rate multiplier scales attack cooldowns and burst cadence but never shortens telegraph times.
 
 ### 11.2 Modes
 
@@ -582,6 +589,8 @@ No calendar estimates are committed until team capacity is known. Each milestone
 | M4 — Content complete | All 7 levels, 4 weapons, 6 enemies, 3 bosses, 4 difficulties, Workshop Rush, Boss Rush, all settings and accessibility features, all 8 licensed tracks integrated and credited | All content present; automated validation green; no P0/P1; localization keys externalized |
 | M5 — Release candidate | Balance pass, performance pass, bug burn-down, containerized web build, credits/licenses, age-gate/rating review, manual test matrix | Section 17.5 accepted; container image tagged and archived |
 
+Implementation status (2026-12-18, spec v0.4): M0–M1 automated checks pass. M2–M4 scope is implemented in greybox/procedural form with automated checks green (combat, arena loop autopilot, all bosses and campaign levels, rush modes, save/settings/migration, data/licensing validation, scene integration, web export). Formal M2–M4 gates remain open pending manual playtests, licensed audio masters and loudness/loop integration, the `D-011` sensitive-track audio review, and target-hardware performance validation; M5 has not started.
+
 ## 19. Risks and Mitigations
 
 | Risk | Likelihood | Impact | Mitigation |
@@ -637,4 +646,5 @@ None as of 2026-12-17. Add new decisions with the next free `D-` identifier.
 | 0.1 | 2026-12-17 | Initial formal specification and agent guide created; engine and soundtrack rights remain open |
 | 0.2 | 2026-12-17 | Verified the 8-track *Santa VS The IDF* soundtrack and MIT license statements; revised campaign to 7 levels mapped one-to-one to those tracks; added NEGA-Santa (ATNAS), The Iron Dome, and The Orbital Lance bosses; recorded license evidence and attribution rules |
 | 0.3 | 2026-12-17 | Resolved all remaining decisions: pinned Godot 4.7.2 with typed GDScript; selected a containerized web build with phone and ~15-year-old PC minimum targets; locked M-rated heavy gore, mild default aim assist, English-only launch, final title, v1.0 Workshop Rush and Boss Rush modes, standard MIT notice, and best-public-source audio masters |
+| 0.4 | 2026-12-18 | Recorded M2–M4 greybox implementation status and clarifications: denied-parry melee swing, splash 10% value at outer radius/direct+splash formula, boss threshold clamping/vent/plate rules, shield scaling and fire-rate/telegraph behavior; noted open release gates (licensed audio masters, D-011 audio review, manual playtests, target-hardware performance) |
 

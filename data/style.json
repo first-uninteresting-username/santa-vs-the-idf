@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ranks": [
+    {"id": "coal", "label_key": "UI_STYLE_RANK_COAL", "min_points": 0, "max_points": 99, "multiplier": 1.0, "dash_recharge_bonus": 0.0, "ammo_drop_bonus": 0.0, "health_drop_bonus": 0.0},
+    {"id": "tinsel", "label_key": "UI_STYLE_RANK_TINSEL", "min_points": 100, "max_points": 299, "multiplier": 1.25, "dash_recharge_bonus": 0.0, "ammo_drop_bonus": 0.0, "health_drop_bonus": 0.0},
+    {"id": "holly", "label_key": "UI_STYLE_RANK_HOLLY", "min_points": 300, "max_points": 599, "multiplier": 1.5, "dash_recharge_bonus": 0.0, "ammo_drop_bonus": 0.0, "health_drop_bonus": 0.0},
+    {"id": "sleigh", "label_key": "UI_STYLE_RANK_SLEIGH", "min_points": 600, "max_points": 999, "multiplier": 1.75, "dash_recharge_bonus": 0.15, "ammo_drop_bonus": 0.0, "health_drop_bonus": 0.0},
+    {"id": "aurora", "label_key": "UI_STYLE_RANK_AURORA", "min_points": 1000, "max_points": 1499, "multiplier": 2.0, "dash_recharge_bonus": 0.15, "ammo_drop_bonus": 0.10, "health_drop_bonus": 0.0},
+    {"id": "legend", "label_key": "UI_STYLE_RANK_LEGEND", "min_points": 1500, "max_points": 999999, "multiplier": 2.5, "dash_recharge_bonus": 0.15, "ammo_drop_bonus": 0.10, "health_drop_bonus": 0.10}
+  ],
+  "events": {
+    "kill_base": 20.0,
+    "parry": 100.0,
+    "reflected_kill_bonus": 50.0,
+    "airborne_kill_multiplier": 1.25,
+    "weapon_variety_multiplier": 1.2,
+    "repeat_weapon_penalty": 0.25,
+    "repeat_weapon_floor": 0.5,
+    "multi_kill_window": 1.5,
+    "multi_kill_base": 15.0,
+    "damage_penalty": 0.2,
+    "damage_decay_pause": 1.0
+  },
+  "decay_delay": 2.5,
+  "decay_rate": 15.0,
+  "grades": [
+    {"id": "S", "label_key": "UI_GRADE_S", "min_score": 5000},
+    {"id": "A", "label_key": "UI_GRADE_A", "min_score": 3500},
+    {"id": "B", "label_key": "UI_GRADE_B", "min_score": 2200},
+    {"id": "C", "label_key": "UI_GRADE_C", "min_score": 1000},
+    {"id": "D", "label_key": "UI_GRADE_D", "min_score": 0}
+  ]
+}

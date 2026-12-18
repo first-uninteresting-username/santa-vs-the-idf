@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "campaign": {
+    "title_key": "UI_CAMPAIGN_TITLE",
+    "levels": [
+      {"id": "LVL-1-1", "act": 1, "order": 1, "title_key": "UI_LEVEL_1_1", "file": "res://data/levels/lvl_1_1.json"},
+      {"id": "LVL-1-2", "act": 1, "order": 2, "title_key": "UI_LEVEL_1_2", "file": "res://data/levels/lvl_1_2.json"},
+      {"id": "LVL-1-3", "act": 1, "order": 3, "title_key": "UI_LEVEL_1_3", "file": "res://data/levels/lvl_1_3.json"},
+      {"id": "LVL-2-1", "act": 2, "order": 4, "title_key": "UI_LEVEL_2_1", "file": "res://data/levels/lvl_2_1.json"},
+      {"id": "LVL-2-2", "act": 2, "order": 5, "title_key": "UI_LEVEL_2_2", "file": "res://data/levels/lvl_2_2.json"},
+      {"id": "LVL-3-1", "act": 3, "order": 6, "title_key": "UI_LEVEL_3_1", "file": "res://data/levels/lvl_3_1.json"},
+      {"id": "LVL-3-2", "act": 3, "order": 7, "title_key": "UI_LEVEL_3_2", "file": "res://data/levels/lvl_3_2.json"}
+    ],
+    "boss_levels": {
+      "LVL-1-3": "BOSS-NEGA-SANTA",
+      "LVL-2-2": "BOSS-IRON-DOME",
+      "LVL-3-2": "BOSS-ORBITAL-LANCE"
+    },
+    "weapon_unlocks": {
+      "LVL-1-1": "WPN-CARBINE",
+      "LVL-1-2": "WPN-SHOTGUN",
+      "LVL-1-3": "WPN-LAUNCHER",
+      "LVL-2-1": "WPN-RAIL"
+    }
+  }
+}

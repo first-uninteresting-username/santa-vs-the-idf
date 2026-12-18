@@ -26,4 +26,24 @@ for file in index.html index.js index.wasm index.pck; do
 	fi
 done
 
+# Inject the visible launch-page credits/license overlay into the exported page.
+if [[ ! -f "${ROOT_DIR}/deploy/launch_credits.html" ]]; then
+	echo "error: missing deploy/launch_credits.html" >&2
+	exit 1
+fi
+python3 - "${OUT_DIR}/index.html" "${ROOT_DIR}/deploy/launch_credits.html" <<'PY'
+import sys
+from pathlib import Path
+index_path = Path(sys.argv[1])
+credits_path = Path(sys.argv[2])
+html = index_path.read_text(encoding="utf-8")
+snippet = credits_path.read_text(encoding="utf-8")
+if 'id="svti-launch-credits"' not in html:
+    marker = "</body>"
+    if marker not in html:
+        raise SystemExit("error: exported index.html has no closing body tag")
+    html = html.replace(marker, snippet + "\n" + marker, 1)
+    index_path.write_text(html, encoding="utf-8")
+PY
+
 echo "Web export written to ${OUT_DIR}"
