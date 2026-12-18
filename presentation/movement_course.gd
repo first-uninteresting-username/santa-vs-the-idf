@@ -299,6 +299,10 @@ func _build_course_visuals() -> void:
 		label.pixel_size = 0.007
 		label.outline_size = 12
 		label.modulate = Color(0.96, 0.97, 0.98, 1.0)
+		# Show only the nearby instruction; distant labels otherwise stack on the centerline.
+		label.visibility_range_begin = 0.0
+		label.visibility_range_end = 12.0
+		label.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		_box_root.add_child(label)
 
 
